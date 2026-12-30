@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hammer &amp; House — Curling</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span></div>
+      <div>
+        <h1>Hammer <span class="amp">&amp;</span> House</h1>
+        <p id="tagline">CURLING &middot; DRAW &middot; TAKE OUT &middot; SWEEP</p>
+      </div>
+    </div>
+    <section id="scoreboard" aria-label="Scoreboard">
+      <div class="team-card ruby" id="card-ruby">
+        <div class="team-line"><span class="stone-dot ruby-dot"></span><span class="team-name">RUBY</span><span class="hammer" id="hammer-ruby" title="Hammer: throws last">&#9874;</span></div>
+        <div class="team-meta"><span class="big-score" id="score-ruby">0</span><span class="stones-left" id="left-ruby"></span></div>
+      </div>
+      <div id="end-box">
+        <div id="end-label">END 1 / 4</div>
+        <div id="turn-label">Ruby to throw</div>
+      </div>
+      <div class="team-card gold" id="card-gold">
+        <div class="team-line"><span class="stone-dot gold-dot"></span><span class="team-name">GOLD</span><span class="hammer" id="hammer-gold" title="Hammer: throws last">&#9874;</span></div>
+        <div class="team-meta"><span class="big-score" id="score-gold">0</span><span class="stones-left" id="left-gold"></span></div>
+      </div>
+    </section>
+  </header>
+
+  <main id="sheet-wrap">
+    <canvas id="sheet" width="1248" height="512" aria-label="Top-down curling sheet. Drag back from the stone and release to throw."></canvas>
+    <div id="banner" hidden></div>
+  </main>
+
+  <footer id="controls">
+    <div id="meters">
+      <div class="meter">
+        <label for="power-fill">POWER</label>
+        <div class="meter-track"><div id="power-fill"></div><div id="power-sweet" title="Draw weight"></div></div>
+        <span id="power-word">draw</span>
+      </div>
+      <div class="meter">
+        <label for="spin-fill">CURL</label>
+        <div class="meter-track spin-track"><div id="spin-center"></div><div id="spin-fill"></div></div>
+        <span id="spin-word">straight</span>
+      </div>
+      <div class="meter sweep-meter">
+        <label for="sweep-fill">SWEEP</label>
+        <div class="meter-track"><div id="sweep-fill"></div></div>
+        <span id="sweep-word">ready</span>
+      </div>
+    </div>
+    <p id="howto"><strong>Drag back</strong> &amp; release to throw &middot; <strong>A / D</strong> curl &middot; sweep: fast mouse or hold <strong>S</strong></p>
+    <div id="buttons">
+      <button id="btn-new" type="button">New match</button>
+      <button id="btn-sound" type="button" aria-pressed="true">Sound on</button>
+      <button id="btn-help" type="button">How to play</button>
+    </div>
+  </footer>
+
+  <div id="help" hidden role="dialog" aria-label="How to play">
+    <div id="help-card">
+      <h2>How to play</h2>
+      <ul>
+        <li><strong>Throw:</strong> press near your stone, drag back to set line and weight, release. The dotted path previews the curl.</li>
+        <li><strong>Curl:</strong> tap <b>A</b> / <b>D</b> before throwing to bend the stone left or right as it slows.</li>
+        <li><strong>Sweep:</strong> while your stone slides, scrub the mouse fast or hold <b>S</b>. Sweeping makes it travel farther and curl less.</li>
+        <li><strong>Score:</strong> after both teams throw six stones, only the team closest to the button scores — one point per stone beating the opponent's best.</li>
+        <li><strong>Hammer:</strong> the hammer team throws last. Score and you give the hammer away; blank the end and you keep it.</li>
+        <li>Stones that stop short of the far hog line, or slide out of the sheet, are removed.</li>
+      </ul>
+      <button id="btn-close-help" type="button">Back to the ice</button>
+    </div>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
